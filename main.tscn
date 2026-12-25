@@ -1,39 +1,25 @@
 [gd_scene format=3 uid="uid://bb0hiwsg4wn8l"]
 
-[ext_resource type="Script" uid="uid://yi7je0j2gvgl" path="res://main.gd" id="1_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://c5krsbx70px3r" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="Script" path="res://main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://enemy.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://armored_enemy.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://fast_enemy.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://ranged_enemy.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://boss.tscn" id="7"]
+[ext_resource type="Script" path="res://hud.gd" id="8"]
 
-[node name="Main" type="Node2D" unique_id=1186486309]
-script = ExtResource("1_0xm2m")
+[node name="Main" type="Node2D"]
+script = ExtResource("1")
+enemy_scene = ExtResource("3")
+armored_scene = ExtResource("4")
+fast_scene = ExtResource("5")
+ranged_scene = ExtResource("6")
+boss_scene = ExtResource("7")
 
-[node name="Player" parent="." unique_id=299015618 instance=ExtResource("1_ig7tw")]
+[node name="Player" parent="." instance=ExtResource("2")]
 
-[node name="SpawnTimer" type="Timer" parent="." unique_id=2085897554]
+[node name="SpawnTimer" type="Timer" parent="."]
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1627795937]
-
-[node name="ScoreLabel" type="Label" parent="UI" unique_id=1083981040]
-offset_left = 1043.0
-offset_top = 15.0
-offset_right = 1083.0
-offset_bottom = 38.0
-
-[node name="WaveLabel" type="Label" parent="UI" unique_id=1365848470]
-offset_left = 629.0
-offset_top = 11.0
-offset_right = 669.0
-offset_bottom = 34.0
-
-[node name="HealthLabel" type="Label" parent="UI" unique_id=986754760]
-offset_left = 1212.0
-offset_top = 15.0
-offset_right = 1252.0
-offset_bottom = 38.0
-
-[node name="GameOverLabel" type="Label" parent="UI" unique_id=324833579]
-offset_left = 496.0
-offset_top = 327.0
-offset_right = 819.0
-offset_bottom = 372.0
-theme_override_font_sizes/font_size = 32
-text = "GAME OVER - Press R"
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("8")

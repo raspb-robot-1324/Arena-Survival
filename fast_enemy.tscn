@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy.tscn" id="1"]
+
+[node name="FastEnemy" instance=ExtResource("1")]
+modulate = Color(1, 0.55, 0.55, 1)
+speed = 220.0
+health = 1

@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://enemy_bullet.tscn" id="2"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(163, 315)
+
+[node name="Boss" instance=ExtResource("1")]
+modulate = Color(0.85, 0.5, 1, 1)
+speed = 70.0
+health = 40
+damage = 2
+points = 15
+knockback_scale = 0.0
+shoot_interval = 2.2
+bullets_per_shot = 12
+enemy_bullet_scene = ExtResource("2")
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.855, 0.872)
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-22, 2.4)
+shape = SubResource("shape")

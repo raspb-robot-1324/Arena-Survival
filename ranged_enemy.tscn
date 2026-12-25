@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://enemy_bullet.tscn" id="2"]
+
+[node name="RangedEnemy" instance=ExtResource("1")]
+modulate = Color(0.6, 0.75, 1, 1)
+speed = 100.0
+points = 2
+preferred_distance = 500.0
+shoot_interval = 2.0
+enemy_bullet_scene = ExtResource("2")
