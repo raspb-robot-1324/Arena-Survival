@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b17dgmsvh5j7i"]
 
+[ext_resource type="Script" uid="uid://b3yo0s5eq4kpc" path="res://enemy.gd" id="1_4gyqm"]
 [ext_resource type="Texture2D" uid="uid://cufr0r4ds6uxj" path="res://Enemy.png" id="1_7k104"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4gyqm"]
@@ -7,6 +8,7 @@ radius = 160.11246
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1295766802]
 motion_mode = 1
+script = ExtResource("1_4gyqm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=347374531]
 texture = ExtResource("1_7k104")
