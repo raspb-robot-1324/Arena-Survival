@@ -1,30 +1,52 @@
 extends CharacterBody2D
+
+signal health_changed(new_health: int)
 signal died
 
-@export var speed: float = 120.0
-@export var health: int = 2
-@export var damage: int = 1
+@export var speed: float = 300.0
+@export var acceleration: float = 2000.0
+@export var fire_rate: float = 0.2
+@export var recoil: float = 150.0
+@export var max_health: int = 5
+@export var hurt_delay: float = 0.8
+@export var bullet_scene: PackedScene
+
+var health: int = 0
+var fire_cooldown: float = 0.0
+var hurt_cooldown: float = 0.0
 
 func _ready() -> void:
-		add_to_group("enemy")
-		
-func _physics_process(_delta: float) -> void:
-	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if player == null:
-		return
-	velocity = global_position.direction_to(player.global_position) * speed
+	add_to_group("player")
+	health = max_health
+			
+func _physics_process(delta: float) -> void:
+	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	velocity = velocity.move_toward(direction * speed, acceleration * delta)
 	move_and_slide()
-	
-	for i in get_slide_collision_count():
-		var other := get_slide_collision(i).get_collider() as Node	
-		if other != null and other.is_in_group("player"):
-			other.take_damage(damage)
-									
+	global_position = global_position.clamp(Vector2.ZERO, get_viewport_rect().size)
+				
+	look_at(get_global_mouse_position())
+	$Sprite2D.flip_v = get_global_mouse_position().x < global_position.x
+						
+	hurt_cooldown -= delta
+	fire_cooldown -= delta
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and fire_cooldown <= 0.0:
+		shoot()
+		fire_cooldown = fire_rate
+														
+func shoot() -> void:
+	var bullet := bullet_scene.instantiate() as Area2D	
+	get_parent().add_child(bullet)
+	bullet.global_position = $Muzzle.global_position
+	bullet.global_rotation = global_rotation
+	velocity -= Vector2.RIGHT.rotated(global_rotation) * recoil
+					
 func take_damage(amount: int) -> void:
-	if health <= 0:
+	if hurt_cooldown > 0.0 or health <= 0:
 		return
+	hurt_cooldown = hurt_delay
 	health -= amount
+	health_changed.emit(health)
 	if health <= 0:
 		died.emit()
 		queue_free()
- 
