@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://yi7je0j2gvgl" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://c5krsbx70px3r" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b17dgmsvh5j7i" path="res://enemy.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ykh76xejud1y" path="res://armored_enemy.tscn" id="3_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=1186486309]
 script = ExtResource("1_0xm2m")
 enemy_scene = ExtResource("2_h2yge")
+armored_scene = ExtResource("3_1bvp3")
 
 [node name="Player" parent="." unique_id=299015618 instance=ExtResource("1_ig7tw")]
 

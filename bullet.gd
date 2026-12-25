@@ -17,5 +17,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if is_queued_for_deletion():
 		return
 	if body.is_in_group("enemy"):
-		body.take_damage(damage)
+		var direction := Vector2.RIGHT.rotated(global_rotation)
+		var from_side := absf(direction.x) > absf(direction.y)
+		if from_side or not body.side_only:
+			body.take_damage(damage)
 		queue_free()

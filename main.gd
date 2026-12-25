@@ -1,5 +1,8 @@
 extends Node2D
 @export var enemy_scene: PackedScene
+@export var armored_scene: PackedScene
+@export var armored_from_wave: int = 3
+@export var armored_chance: float = 0.3
 @export var kills_per_wave: int = 10
 
 var score: int = 0
@@ -21,7 +24,10 @@ func _process(_delta: float) -> void:
 		get_tree().reload_current_scene()
 					
 func spawn_enemy() -> void:
-	var enemy = enemy_scene.instantiate()
+	var scene:= enemy_scene
+	if wave >= armored_from_wave and randf() < armored_chance:
+		scene = armored_scene
+	var enemy = scene.instantiate()
 	enemy.position = random_edge_position()
 	enemy.speed += (wave - 1) * 10.0
 	enemy.died.connect(_on_enemy_died)

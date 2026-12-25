@@ -5,6 +5,7 @@ signal died
 @export var speed: float = 120.0
 @export var health: int = 2
 @export var damage: int = 1
+@export var side_only: bool = false
 
 func _ready() -> void:
 	add_to_group("enemy")
