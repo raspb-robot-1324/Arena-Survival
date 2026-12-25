@@ -7,6 +7,7 @@ var wave: int = 1
 var game_over: bool = false
 
 func _ready() -> void:
+	$Player.global_position = get_viewport_rect().size / 2.0
 	$Player.health_changed.connect(_on_player_health_changed)
 	$Player.died.connect(_on_player_died)
 	$SpawnTimer.timeout.connect(spawn_enemy)

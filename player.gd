@@ -14,10 +14,12 @@ signal died
 var health: int = 0
 var fire_cooldown: float = 0.0
 var hurt_cooldown: float = 0.0
+var muzzle_y: float = 0.0
 
 func _ready() -> void:
 	add_to_group("player")
 	health = max_health
+	muzzle_y = $Muzzle.position.y
 
 func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -26,7 +28,9 @@ func _physics_process(delta: float) -> void:
 	global_position = global_position.clamp(Vector2.ZERO, get_viewport_rect().size)
 
 	look_at(get_global_mouse_position())
-	$Sprite2D.flip_v = get_global_mouse_position().x < global_position.x
+	var aiming_left := get_global_mouse_position().x < global_position.x
+	$Sprite2D.flip_v = aiming_left
+	$Muzzle.position.y = -muzzle_y if aiming_left else muzzle_y
 
 	hurt_cooldown -= delta
 	fire_cooldown -= delta
