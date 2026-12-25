@@ -1,24 +1,34 @@
 extends Area2D
 
-@export var speed: float = 800.0
+@export var speed: float = 1000.0
 @export var lifetime: float = 2.0
 @export var damage: int = 1
+@export var knockback: float = 250.0
+
+var pierce: int = 0
+var breaks_armor: bool = false
 
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func _physics_process(delta: float) -> void:
-	position += transform.x * speed * delta
+	position += Vector2.RIGHT.rotated(rotation) * speed * delta
 	lifetime -= delta
-	if lifetime <= 0.0:
+	if lifetime <= 0.0 or not Game.ARENA.grow(40.0).has_point(global_position):
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
-	if is_queued_for_deletion():
+	if is_queued_for_deletion() or not body.is_in_group("enemy"):
 		return
-	if body.is_in_group("enemy"):
-		var direction := Vector2.RIGHT.rotated(global_rotation)
-		var from_side := absf(direction.x) > absf(direction.y)
-		if from_side or not body.side_only:
-			body.take_damage(damage)
+	var direction := Vector2.RIGHT.rotated(global_rotation)
+	var from_side := absf(direction.x) > absf(direction.y)
+	if body.side_only and not from_side and not breaks_armor:
+		Game.burst(global_position, Color.LIGHT_GRAY, 8)
+		Game.play("blocked")
 		queue_free()
+		return
+	body.take_damage(damage, direction * knockback)
+	Game.burst(global_position, Color.ORANGE, 6)
+	if pierce <= 0:
+		queue_free()
+	pierce -= 1
