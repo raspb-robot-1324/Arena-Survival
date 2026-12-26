@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://mini_enemy.tscn" id="2"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(122, 236)
+
+[node name="SplitterEnemy" instance=ExtResource("1")]
+modulate = Color(0.55, 1, 0.5, 1)
+speed = 90.0
+health = 4
+points = 2
+split_scene = ExtResource("2")
+split_count = 3
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.64, 0.654)
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-16.8, 1.8)
+shape = SubResource("shape")

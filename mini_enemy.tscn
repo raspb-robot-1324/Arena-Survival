@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy.tscn" id="1"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(56, 107)
+
+[node name="MiniEnemy" instance=ExtResource("1")]
+modulate = Color(0.55, 1, 0.5, 1)
+speed = 190.0
+health = 1
+
+[node name="Sprite2D" parent="." index="0"]
+scale = Vector2(0.29, 0.297)
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-7.7, 0.8)
+shape = SubResource("shape")

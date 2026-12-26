@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" path="res://ranged_enemy.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://boss.tscn" id="7"]
 [ext_resource type="Script" path="res://hud.gd" id="8"]
+[ext_resource type="PackedScene" path="res://charger_enemy.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://splitter_enemy.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://pickup.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://pillar.tscn" id="12"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
@@ -16,6 +20,23 @@ armored_scene = ExtResource("4")
 fast_scene = ExtResource("5")
 ranged_scene = ExtResource("6")
 boss_scene = ExtResource("7")
+charger_scene = ExtResource("9")
+splitter_scene = ExtResource("10")
+pickup_scene = ExtResource("11")
+
+[node name="Pillars" type="Node2D" parent="."]
+
+[node name="Pillar1" parent="Pillars" instance=ExtResource("12")]
+position = Vector2(420, 290)
+
+[node name="Pillar2" parent="Pillars" instance=ExtResource("12")]
+position = Vector2(1500, 290)
+
+[node name="Pillar3" parent="Pillars" instance=ExtResource("12")]
+position = Vector2(420, 790)
+
+[node name="Pillar4" parent="Pillars" instance=ExtResource("12")]
+position = Vector2(1500, 790)
 
 [node name="Player" parent="." instance=ExtResource("2")]
 

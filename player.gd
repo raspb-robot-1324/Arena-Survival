@@ -27,6 +27,10 @@ var bullet_damage: int = 1
 var pierce: int = 0
 var extra_bullets: int = 0
 
+# Seconds left on each power-up
+var rapid_time: float = 0.0
+var shield_time: float = 0.0
+
 func _ready() -> void:
 	add_to_group("player")
 	health = max_health
@@ -38,6 +42,9 @@ func _physics_process(delta: float) -> void:
 	hurt_cooldown -= delta
 	fire_cooldown -= delta
 	shot_buffer -= delta
+	rapid_time = maxf(rapid_time - delta, 0.0)
+	shield_time = maxf(shield_time - delta, 0.0)
+	queue_redraw()
 	modulate.a = 0.5 if hurt_cooldown > 0.0 else 1.0
 	handle_charge(delta)
 	handle_shooting()
@@ -75,7 +82,7 @@ func handle_shooting() -> void:
 	was_pressed = pressed
 	if charge <= 0.0 and fire_cooldown <= 0.0 and (pressed or shot_buffer > 0.0):
 		shoot()
-		fire_cooldown = fire_rate
+		fire_cooldown = fire_rate * (0.5 if rapid_time > 0.0 else 1.0)
 		shot_buffer = 0.0
 
 func shoot() -> void:
@@ -108,6 +115,8 @@ func spawn_bullet(angle_offset: float) -> Node2D:
 	return bullet
 
 func take_damage(amount: int) -> void:
+	if shield_time > 0.0:
+		return
 	if hurt_cooldown > 0.0 or health <= 0:
 		return
 	hurt_cooldown = hurt_delay
@@ -119,6 +128,28 @@ func take_damage(amount: int) -> void:
 		Game.burst(global_position, Color.ORANGE_RED, 40)
 		died.emit()
 		queue_free()
+
+func heal(amount: int) -> void:
+	health = mini(health + amount, max_health)
+	health_changed.emit(health, max_health)
+
+func collect(kind: String) -> void:
+	match kind:
+		"heal":
+			heal(1)
+			Game.popup(global_position, "+1 HEALTH", Color("5fd068"))
+		"rapid":
+			rapid_time = 6.0
+			Game.popup(global_position, "RAPID FIRE", Color("ffb13d"))
+		"shield":
+			shield_time = 5.0
+			Game.popup(global_position, "SHIELD", Color("5cb8ff"))
+
+func _draw() -> void:
+	# The shield blinks during its last second.
+	if shield_time > 1.0 or fmod(shield_time, 0.2) > 0.1:
+		draw_circle(Vector2.ZERO, 100.0, Color(0.36, 0.72, 1.0, 0.2))
+		draw_arc(Vector2.ZERO, 100.0, 0.0, TAU, 48, Color(0.5, 0.8, 1.0, 0.9), 5.0)
 
 func apply_upgrade(id: String) -> void:
 	match id:
@@ -135,5 +166,4 @@ func apply_upgrade(id: String) -> void:
 			launch_recoil += 150.0
 		"health":
 			max_health += 1
-			health = mini(health + 3, max_health)
-			health_changed.emit(health, max_health)
+			heal(3)

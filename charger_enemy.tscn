@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://enemy.tscn" id="1"]
+
+[node name="ChargerEnemy" instance=ExtResource("1")]
+modulate = Color(0.45, 0.4, 0.55, 1)
+speed = 110.0
+health = 4
+points = 3
+knockback_scale = 0.4
+dash_speed = 850.0

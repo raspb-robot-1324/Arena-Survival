@@ -7,6 +7,7 @@
 size = Vector2(102, 197)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1295766802]
+collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_dfheh")
 speed = 90.0

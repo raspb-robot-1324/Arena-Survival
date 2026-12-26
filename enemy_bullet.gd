@@ -18,6 +18,8 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, 9.0, Color.LIGHT_YELLOW)
 	
 func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("wall"):
+		queue_free()
 	if body.is_in_group("player"):
 		body.take_damage(damage)
 		queue_free()

@@ -18,6 +18,9 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("wall") and not is_queued_for_deletion():
+		Game.burst(global_position, Color.LIGHT_GRAY, 5)
+		queue_free()
 	if is_queued_for_deletion() or not body.is_in_group("enemy"):
 		return
 	var direction := Vector2.RIGHT.rotated(global_rotation)

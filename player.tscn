@@ -8,6 +8,7 @@
 size = Vector2(143, 65)
 
 [node name="Gun" type="CharacterBody2D" unique_id=974799592]
+collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_onrkg")
 bullet_scene = ExtResource("2_i3pqv")
