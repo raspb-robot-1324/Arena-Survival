@@ -64,12 +64,13 @@ func pick_enemy() -> PackedScene:
 		return fast_scene
 	return enemy_scene
 
-func spawn(scene: PackedScene) -> void:
+func spawn(scene: PackedScene) -> Node2D:
 	var enemy = scene.instantiate()
 	enemy.position = random_edge_position()
 	enemy.speed += minf((wave - 1) * 8.0, 100.0)
 	enemy.died.connect(_on_enemy_died)
 	add_child(enemy)
+	return enemy
 
 func random_edge_position() -> Vector2:
 	var size := Game.ARENA.size
@@ -99,8 +100,11 @@ func next_wave() -> void:
 	wave += 1
 	kills = 0
 	$SpawnTimer.wait_time = maxf(0.45, 1.5 * pow(0.9, wave - 1))
-	if wave % boss_every == 0:
-		spawn(boss_scene)
+	if wave % boss_every == 0 and not hud.boss_bar.visible:
+		var boss = spawn(boss_scene)
+		hud.show_boss(boss.health)
+		boss.health_changed.connect(hud.update_boss)
+		boss.died.connect(func(_enemy): hud.hide_boss())
 	update_hud()
 	Game.play("wave")
 	hud.show_upgrades(wave)
